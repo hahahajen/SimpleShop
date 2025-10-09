@@ -9,6 +9,8 @@
             new Product("Soda", 20.0m),
             new Product("Apple", 6.5m),
             new Product("Crisps", 15.0m),
+
+
         };
         private Customer? _currentCustomer;
         private Currency _currency = Currency.SEK;

@@ -3,20 +3,15 @@
     internal class Customer
     {
         public string Name { get; private set; }
-        public string Password { get; private set; }
+        public string HashedPassword { get; set; }
         private List<Product> _cart;
         public List<Product> Cart { get { return _cart; } }
 
-        public Customer(string name, string password)
+        public Customer(string name, string hashedPassword)
         {
             Name = name;
-            Password = password;
+            HashedPassword = hashedPassword;
             _cart = new List<Product>();
-        }
-
-        public bool CheckPassword(string password)
-        {
-            return Password == password;
         }
 
         public void AddToCart(Product product)
@@ -24,9 +19,9 @@
             _cart.Add(product);
         }
 
-        public int CalculateTotal()
+        public decimal CalculateTotal()
         {
-            return _cart.Sum(p => (int)p.PriceSEK);
+            return _cart.Sum(p => (decimal)p.PriceSEK);
         }
 
         public int CalculateTotalItems()
@@ -36,7 +31,7 @@
 
         public override string ToString()
         {
-            return base.ToString();
+            return $"{Name}, {CalculateTotalItems()} items, Total: {CalculateTotal():C}"; ;
         }
     }
 }
